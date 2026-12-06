@@ -10,7 +10,7 @@
 body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 520px at 8% -10%,rgba(224,162,58,.10),transparent 60%),radial-gradient(700px 500px at 100% 110%,rgba(147,174,142,.06),transparent 60%)}
 a{color:inherit;text-decoration:none}
-.grid{position:relative;max-width:1200px;margin:0 auto;padding:28px 22px 8px;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);grid-template-rows:auto 1fr;gap:16px;min-height:calc(100vh - 128px)}
+.grid{position:relative;max-width:1200px;margin:0 auto;padding:28px 22px 8px;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);grid-template-rows:auto auto 1fr;gap:16px;min-height:calc(100vh - 128px)}
 .tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;animation:up .6s cubic-bezier(.2,.7,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(10px)}}
 .lab{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
@@ -18,7 +18,7 @@ a{color:inherit;text-decoration:none}
 .lab small{margin-left:auto;letter-spacing:.02em;text-transform:none;font-weight:500;color:#77736B;font-size:12.5px}
 .w{color:var(--win)} .l{color:var(--loss)}
 /* 🏹 猎人（小） */
-.me{grid-column:2;background:linear-gradient(160deg,#2A2722 0%,var(--card) 60%)}
+.me{grid-column:2;grid-row:1 / span 2;background:linear-gradient(160deg,#2A2722 0%,var(--card) 60%)}
 .who{display:flex;align-items:center;gap:14px} .who img{width:60px;height:60px;border-radius:50%;border:2px solid var(--line)}
 .who h1{font-size:27px;line-height:1;letter-spacing:-.02em;margin:0} .who .tag{margin-top:5px;font-size:13.5px;font-weight:700;color:var(--soft)}
 .me p{color:var(--soft);font-size:14.5px;margin:14px 0 0}
@@ -28,7 +28,7 @@ a{color:inherit;text-decoration:none}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .stats b{display:block;font-size:21px;letter-spacing:-.02em} .stats span{font-size:11.5px;color:var(--mute);line-height:1.3;display:block}
 /* 🪶 守则 + 装备 */
-.kit{grid-column:2}
+.kit{grid-column:2;grid-row:3}
 .code{list-style:none;margin:0;padding:0} .code li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)} .code li:last-child{border-bottom:0}
 .ce{font-size:19px;line-height:1.2} .code b{display:block;font-size:14.5px} .code small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
 .sub{margin:16px 0 10px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
@@ -37,8 +37,24 @@ a{color:inherit;text-decoration:none}
 .off{font-style:normal;margin-left:6px;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:rgba(224,162,58,.12);border:1px solid rgba(224,162,58,.35);vertical-align:2px}
 .ga{color:var(--gold);font-weight:800;font-size:18px;transition:.18s} .gear:hover .ga{transform:translateX(3px)}
 .disc{color:var(--mute);font-size:11.5px;margin:10px 0 0;line-height:1.5}
+/* 📺 每周复盘 */
+.weekly{grid-column:1;grid-row:1}
+.wfeat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:center;padding:12px;margin:-4px;border-radius:18px;border:1px solid transparent;transition:.2s}
+.wfeat:hover{border-color:var(--gold);background:rgba(255,255,255,.015)}
+.wimg{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#111} .wimg img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s} .wfeat:hover .wimg img{transform:scale(1.03)}
+.wplay{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;background:rgba(25,24,22,.72);color:var(--gold);font-size:20px;padding-left:4px;opacity:0;transition:.2s} .wfeat:hover .wplay{opacity:1}
+.wdur{position:absolute;right:10px;bottom:10px;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:700}
+.wk{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)} .wk span{color:var(--mute);font-weight:600;letter-spacing:.02em;text-transform:none}
+.wt{font-size:22px;font-weight:800;line-height:1.25;letter-spacing:-.01em;margin-top:8px}
+.wst{display:flex;gap:18px;margin-top:14px;font-size:13px;color:var(--mute)} .wst b{font-size:18px;color:var(--txt);margin-right:4px} .wst .w b{color:var(--win)} .wst .l b{color:var(--loss)}
+.wfeat q{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:16px;line-height:1.45;quotes:"“" "”"}
+.wgo{display:inline-block;margin-top:16px;padding:8px 16px;border-radius:999px;background:var(--gold);color:#1A1917;font-weight:800;font-size:13.5px;transition:.15s} .wfeat:hover .wgo{filter:brightness(1.08)}
+.wrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.wsm{border-radius:12px;overflow:hidden;background:var(--card2);border:1px solid var(--line);transition:.2s} .wsm:hover{border-color:var(--gold);transform:translateY(-3px)} .wsm img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.wsb{padding:9px 11px} .wst2{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-top:3px}
+.wnone{display:flex;flex-direction:column;align-items:center;gap:6px;padding:34px 16px;border-radius:16px;border:1px dashed #4A4842;color:var(--soft);text-align:center} .wnone em{font-style:normal;font-size:30px} .wnone small{color:var(--mute)}
 /* 🎯 狩猎记录（大块） */
-.hunts{grid-column:1;grid-row:1 / span 2;display:flex;flex-direction:column;min-height:640px}
+.hunts{grid-column:1;grid-row:2 / span 2;display:flex;flex-direction:column;min-height:560px}
 .hbody{position:relative;flex:1}
 .scroll{position:absolute;inset:0;overflow:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#46443E transparent}
 .scroll::-webkit-scrollbar{width:6px} .scroll::-webkit-scrollbar-thumb{background:#46443E;border-radius:9px}
@@ -67,7 +83,7 @@ footer{position:relative;max-width:1200px;margin:0 auto;padding:22px 22px 44px;t
 .so{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);transition:.18s}
 .so svg{width:18px;height:18px;fill:var(--mute);transition:.18s} .so:hover{border-color:var(--gold);transform:translateY(-2px)} .so:hover svg{fill:var(--gold)}
 .fine{margin-top:16px;color:var(--mute);font-size:12px}
-@media (max-width:860px){.grid{grid-template-columns:1fr;min-height:0} .me,.kit,.hunts{grid-column:1;grid-row:auto} .hunts{order:2;min-height:0} .kit{order:3}
+@media (max-width:860px){.grid{grid-template-columns:1fr;min-height:0} .me,.kit,.hunts,.weekly{grid-column:1;grid-row:auto} .weekly{order:2} .hunts{order:3;min-height:0} .kit{order:4} .wfeat{grid-template-columns:1fr;gap:12px} .wt{font-size:19px}
  .scroll{position:static;overflow:visible;padding:0} .hg{grid-template-columns:repeat(2,1fr);gap:12px} .hunt q{font-size:14px} .lab small{display:none} .hs{flex-direction:column;gap:2px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -84,9 +100,16 @@ footer{position:relative;max-width:1200px;margin:0 auto;padding:22px 22px 44px;t
 <div class="sgf">No spam. Unsubscribe anytime. · <a href="privacy.html">Privacy</a></div></div>
 </section>
 
+<section class="tile weekly" style="animation-delay:.04s">
+ <div class="lab">Weekly Review<small>Every Sunday · every trade of the week, replayed</small></div>
+ <a class="wfeat" href="https://www.youtube.com/watch?v=eLCAqcT4TG4" target="_blank" rel="noopener"><div class="wimg"><img src="img/w-eLCAqcT4TG4.jpg" alt="You Never Know What Comes Next, So You Pay the Stop" loading="lazy"><span class="wplay">▶</span><span class="wdur">9 min</span></div>
+<div class="wb"><div class="wk">Week 49, 2026 <span>· Nov 30 – Dec 6</span></div><div class="wt">You Never Know What Comes Next, So You Pay the Stop</div>
+<div class="wst"><span><b>8</b> trades</span><span><b>3</b> wins</span><span class="w"><b>+0.24R</b> net</span></div><div class="wgo">▶ Watch the full review</div></div></a>
+</section>
+
 <section class="tile hunts" style="animation-delay:.08s">
- <div class="lab">Trade Journal</div>
- <div class="hbody"><div class="scroll"><div class="hg"><a class="hunt" href="https://www.youtube.com/shorts/NBu4-85y33g" target="_blank" rel="noopener"><img src="img/NBu4-85y33g.jpg" alt="Can&#x27;t let go? The cost of holding too long in crypto" loading="lazy"><div class="hb"><div class="hs"><b>EVAAUSDT</b><span class="dt">Dec 3, 2026</span></div><div class="ht">Can&#x27;t let go? The cost of holding too long in crypto</div><q>If I can&#x27;t hold, I can&#x27;t profit.</q></div></a><a class="hunt" href="https://www.youtube.com/shorts/yTPCOM1v908" target="_blank" rel="noopener"><img src="img/yTPCOM1v908.jpg" alt="Why I held on hoping instead of exiting" loading="lazy"><div class="hb"><div class="hs"><b>XLMUSDT</b><span class="dt">Dec 2, 2026</span></div><div class="ht">Why I held on hoping instead of exiting</div><q>Following the plan is what sets you free.</q></div></a><a class="hunt" href="https://www.youtube.com/shorts/Em7-SyDky2s" target="_blank" rel="noopener"><img src="img/Em7-SyDky2s.jpg" alt="ARIAUSDT short stopped out: my stop loss was too tight (0.26R loss)" loading="lazy"><div class="hb"><div class="hs"><b>ARIAUSDT</b><span class="dt">Nov 30, 2026</span></div><div class="ht">ARIAUSDT short stopped out: my stop loss was too tight (0.26R loss)</div><q>My stop was too tight and gave the trade no room to breathe.</q></div></a><a class="more" href="https://www.youtube.com/@iWaitTrade/shorts" target="_blank" rel="noopener"><em>🦌</em>Every hunt lives on YouTube ↗</a></div></div></div>
+ <div class="lab">Trade Journal<small>One trade · one lesson · under a minute</small></div>
+ <div class="hbody"><div class="scroll"><div class="hg"><a class="hunt" href="https://www.youtube.com/shorts/NXqV5L8c1dA" target="_blank" rel="noopener"><img src="img/NXqV5L8c1dA.jpg" alt="Holding a trade too long? My exit mistake cost me" loading="lazy"><div class="hb"><div class="hs"><b>ICNTUSDT</b><span class="dt">Dec 4, 2026</span></div><div class="ht">Holding a trade too long? My exit mistake cost me</div><q>If your heart is a funnel, even an ocean won&#x27;t fill it.</q></div></a><a class="hunt" href="https://www.youtube.com/shorts/NBu4-85y33g" target="_blank" rel="noopener"><img src="img/NBu4-85y33g.jpg" alt="Can&#x27;t let go? The cost of holding too long in crypto" loading="lazy"><div class="hb"><div class="hs"><b>EVAAUSDT</b><span class="dt">Dec 3, 2026</span></div><div class="ht">Can&#x27;t let go? The cost of holding too long in crypto</div><q>If I can&#x27;t hold, I can&#x27;t profit.</q></div></a><a class="hunt" href="https://www.youtube.com/shorts/kFk5spWXXSE" target="_blank" rel="noopener"><img src="img/kFk5spWXXSE.jpg" alt="Stop rushing entries: my patience problem" loading="lazy"><div class="hb"><div class="hs"><b>USDJPY</b><span class="dt">Dec 2, 2026</span></div><div class="ht">Stop rushing entries: my patience problem</div><q>Be patient, wait for the setup, don&#x27;t rush.</q></div></a><a class="hunt" href="https://www.youtube.com/shorts/yTPCOM1v908" target="_blank" rel="noopener"><img src="img/yTPCOM1v908.jpg" alt="Why I held on hoping instead of exiting" loading="lazy"><div class="hb"><div class="hs"><b>XLMUSDT</b><span class="dt">Dec 2, 2026</span></div><div class="ht">Why I held on hoping instead of exiting</div><q>Following the plan is what sets you free.</q></div></a><a class="hunt" href="https://www.youtube.com/shorts/FxIATea0vHQ" target="_blank" rel="noopener"><img src="img/FxIATea0vHQ.jpg" alt="Rushed the entry and still lost: my patience problem" loading="lazy"><div class="hb"><div class="hs"><b>BTWUSDT</b><span class="dt">Dec 1, 2026</span></div><div class="ht">Rushed the entry and still lost: my patience problem</div><q>When the market flips, my conviction must flip just as fast.</q></div></a><a class="hunt" href="https://www.youtube.com/shorts/Em7-SyDky2s" target="_blank" rel="noopener"><img src="img/Em7-SyDky2s.jpg" alt="ARIAUSDT short stopped out: my stop loss was too tight (0.26R loss)" loading="lazy"><div class="hb"><div class="hs"><b>ARIAUSDT</b><span class="dt">Nov 30, 2026</span></div><div class="ht">ARIAUSDT short stopped out: my stop loss was too tight (0.26R loss)</div><q>My stop was too tight and gave the trade no room to breathe.</q></div></a><a class="more" href="https://www.youtube.com/@iWaitTrade/shorts" target="_blank" rel="noopener"><em>🦌</em>Every hunt lives on YouTube ↗</a></div></div></div>
 </section>
 
 <section class="tile kit" style="animation-delay:.16s">
